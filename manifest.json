@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "ironicbadger.network-access.tailscale",
-        "version": "0.2.5",
+        "version": "0.2.6",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -154,28 +154,28 @@
         }
       },
       "repo_url": "https://github.com/Silo-Community/silo-plugin-tailscale",
-      "checksums_url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/checksums.txt",
-      "bundle_url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/plugin.sigstore.json",
+      "checksums_url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/checksums.txt",
+      "bundle_url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/plugin-darwin-arm64",
-          "checksum": "4c3a610031f835c7e61fd07b9c5ab21cdfacddd50ff2712c3fa24a8efa38e452"
+          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/plugin-darwin-arm64",
+          "checksum": "4c34fdd1ed5b663bf8d651ff1130545023e071c89d4088e80aad521c316373da"
         },
         "freebsd/amd64": {
-          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/plugin-freebsd-amd64",
-          "checksum": "45152439ef871d8d740f47eca665bad1127d5bc20266b7e6aac4e864f502ca0d"
+          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/plugin-freebsd-amd64",
+          "checksum": "c546695219edd54fb907e237e0d8d104dd844120c8df6a4fbfbb543948265cf6"
         },
         "freebsd/arm64": {
-          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/plugin-freebsd-arm64",
-          "checksum": "7f643cb1a41f70deea98f445d2ab124acd6238276bbf0b4bdf5c6cccd147eec2"
+          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/plugin-freebsd-arm64",
+          "checksum": "54c1f70bcb1aa37b776dd8db2cd21dd0d9c7d5a59f50318cd3d68fb088d676e5"
         },
         "linux/amd64": {
-          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/plugin-linux-amd64",
-          "checksum": "2f57a7a1928a3f4c10dedd9c8d280f21a7d84bfc5825161cce777e44bf6f24fc"
+          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/plugin-linux-amd64",
+          "checksum": "47a76ded19de5303d8de72ac46d01746566a63b8c94dbb165de2b9269c98142c"
         },
         "linux/arm64": {
-          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.5/plugin-linux-arm64",
-          "checksum": "a92cb9a66381bf7d23cc7991166bf7e07dc6ffa4ece65b251386e7a6a70c13ea"
+          "url": "https://github.com/Silo-Community/silo-plugin-tailscale/releases/download/v0.2.6/plugin-linux-arm64",
+          "checksum": "cc722030cfcae4030fa2aa4a1563fd55b16d61199db23f5af9570d3be1b62e8d"
         }
       },
       "approval": {
