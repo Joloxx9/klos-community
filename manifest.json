@@ -612,6 +612,143 @@
         "approved_at": "2026-07-09",
         "review_url": "https://github.com/Silo-Community/silo-plugins/issues/1"
       }
+    },
+    {
+      "manifest": {
+        "plugin_id": "silo.watchprovider.scrob",
+        "version": "0.3.4",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "arm64"
+          },
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "watch_sync_provider.v1",
+            "id": "scrob",
+            "display_name": "Scrob",
+            "description": "Bidirectional watch history, resume progress, movie and series ratings, dropped shows, watchlist and live playback for a self-hosted Scrob instance.",
+            "config_schema": [
+              {
+                "key": "scrob_server",
+                "title": "Your Scrob server",
+                "description": "Connection details for the Scrob server used by this profile.",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"server_url\":{\"type\":\"string\",\"format\":\"uri\"}},\"required\":[\"server_url\"],\"additionalProperties\":false}",
+                "required": true,
+                "admin_form": {
+                  "fields": [
+                    {
+                      "key": "server_url",
+                      "label": "Server URL",
+                      "description": "Root URL of your Scrob instance, e.g. http://192.168.1.50:7330 on a LAN or https://scrob.example.com behind a reverse proxy. API paths are added automatically.",
+                      "control": 1,
+                      "placeholder": "http://192.168.1.50:7330",
+                      "required": true
+                    }
+                  ]
+                }
+              }
+            ],
+            "watch_sync_provider": {
+              "auth_methods": [
+                2
+              ],
+              "export_watched": true,
+              "export_unwatched": true,
+              "import_watched": true,
+              "import_progress": true,
+              "supported_media_types": [
+                1,
+                2,
+                3
+              ],
+              "external_id_namespaces": [
+                "tmdb",
+                "imdb",
+                "tvdb"
+              ],
+              "max_batch_size": 50,
+              "import_watchlist": true,
+              "export_watchlist": true,
+              "remove_watchlist": true,
+              "scrobble_playback": true,
+              "import_ratings": true,
+              "export_ratings": true,
+              "sync_dropped": true,
+              "connection_settings": [
+                {
+                  "key": "remove_watched_movies",
+                  "label": "Remove watched movies from the Scrob watchlist",
+                  "description": "Takes a movie off the Scrob watchlist once you watch it after adding it, so Silo does not put it back on your watchlist. A movie you add again after watching it stays. Series stay listed, since new episodes can arrive.",
+                  "type": 1,
+                  "default_value": true
+                }
+              ]
+            }
+          }
+        ],
+        "category": "Watch Providers",
+        "presentation": {
+          "display_name": "Scrob Watch Provider",
+          "summary": "Sync Silo watch activity with a self-hosted Scrob instance.",
+          "description_markdown": "Imports movie and episode watch history and resume points, exports completed watches and unwatches, syncs movie and series ratings in both directions, syncs dropped shows, syncs Silo's watchlist with Scrob's native watchlist (or, on older Scrob, a list named \"Silo - Watchlist\"), and reports live playback to Scrob's Now Playing. Built against stock upstream Silo (plugin SDK v0.24.0).",
+          "setup_markdown": "Connect a Silo profile by entering that profile's Scrob server URL and API key (from Scrob's account settings). Different profiles can use different Scrob servers.",
+          "homepage_url": "https://github.com/ellite/scrob",
+          "source_url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob",
+          "support_url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/issues",
+          "changelog_url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases",
+          "publisher_name": "Joloxx9",
+          "publisher_url": "https://github.com/Joloxx9",
+          "license_spdx": "AGPL-3.0-only"
+        }
+      },
+      "repo_url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob",
+      "checksums_url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/checksums.txt",
+      "bundle_url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/plugin.sigstore.json",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/plugin-darwin-arm64",
+          "checksum": "04d9962fe3d4d71214c6db372c2c7d270a7d531eb553b0cda3f9d89c6d001ffc"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/plugin-freebsd-amd64",
+          "checksum": "dbed1fac337ef4aad594890e75cf3f61e0dca93c95cb430c5c994d70cf6faf52"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/plugin-freebsd-arm64",
+          "checksum": "4cc4a5551280e00eebf021a72cbb408e43a0d45a377d7659d1e2948cf6f9490a"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/plugin-linux-amd64",
+          "checksum": "f049d3da470f00a8d33d0f8a3d1f949a51ecdf7513ec49693326f34d783b67b2"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-watchprovider-scrob/releases/download/v0.3.4/plugin-linux-arm64",
+          "checksum": "87515e5ad6c964921c01fa610a3eedb3239de80d3fdba38d8fb3ba5d537bc6f3"
+        }
+      },
+      "approval": {
+        "approved_at": "2026-10-22",
+        "review_url": "https://github.com/Silo-Community/silo-plugins/issues/11"
+      }
     }
   ]
 }
