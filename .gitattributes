@@ -1,0 +1,3 @@
+manifest.json merge=ours
+releases/** merge=ours
+approved-plugins.json merge=ours

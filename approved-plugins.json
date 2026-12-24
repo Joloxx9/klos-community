@@ -2,26 +2,26 @@
   "plugins": [
     {
       "plugin_id": "silo.requests.arr",
-      "repository": "Silo-Community/silo-plugins-requests-arr",
+      "repository": "Joloxx9/klos-plugin-requests-arr",
       "approved_at": "2026-07-09",
       "review_url": "https://github.com/Silo-Community/silo-plugins/issues/2"
     },
     {
       "plugin_id": "silo.requests.seerr",
-      "repository": "Silo-Community/silo-plugins-requests-seerr",
+      "repository": "Joloxx9/klos-plugin-requests-seerr",
       "approved_at": "2026-07-09",
       "review_url": "https://github.com/Silo-Community/silo-plugins/issues/1"
     },
     {
       "plugin_id": "ironicbadger.network-access.tailscale",
-      "repository": "Silo-Community/silo-plugin-tailscale",
+      "repository": "Joloxx9/klos-plugin-tailscale",
       "signer_workflow": "release.yml",
       "approved_at": "2026-09-22",
       "review_url": "https://github.com/Silo-Community/silo-plugins/issues/8"
     },
     {
       "plugin_id": "silo.watchprovider.scrob",
-      "repository": "Silo-Community/silo-plugin-watchprovider-scrob",
+      "repository": "Joloxx9/klos-plugin-watchprovider-scrob",
       "approved_at": "2026-10-22",
       "review_url": "https://github.com/Silo-Community/silo-plugins/issues/11"
     }

@@ -49,8 +49,8 @@ func DecodeApprovalRegistry(data []byte) (ApprovalRegistry, error) {
 		if repository == "" {
 			return ApprovalRegistry{}, fmt.Errorf("approved repository is required for %s", pluginID)
 		}
-		if !strings.HasPrefix(strings.ToLower(repository), "silo-community/") {
-			return ApprovalRegistry{}, fmt.Errorf("approved repository %q must belong to Silo-Community", repository)
+		if !strings.HasPrefix(strings.ToLower(repository), "joloxx9/klos-plugin-") {
+			return ApprovalRegistry{}, fmt.Errorf("approved repository %q must be a Kłos plugin copy (Joloxx9/klos-plugin-*)", repository)
 		}
 		if _, exists := seenPluginIDs[pluginID]; exists {
 			return ApprovalRegistry{}, fmt.Errorf("approved plugin_id %q is duplicated", pluginID)
