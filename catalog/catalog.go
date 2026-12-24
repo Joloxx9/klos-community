@@ -69,6 +69,7 @@ func BuildPackageFromRelease(repo string, source *SourceManifest, release Releas
 		return CatalogPackage{}, fmt.Errorf("source manifest capabilities are required")
 	}
 	repositoryURL := "https://github.com/" + repo
+	pointPresentationAtCopy(source, repo)
 	if err := pluginmanifest.ValidateCatalogPresentation(source, repositoryURL); err != nil {
 		return CatalogPackage{}, fmt.Errorf("source manifest presentation: %w", err)
 	}
