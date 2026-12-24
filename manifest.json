@@ -367,6 +367,251 @@
         "approved_at": "2026-07-09",
         "review_url": "https://github.com/Silo-Community/silo-plugins/issues/2"
       }
+    },
+    {
+      "manifest": {
+        "plugin_id": "silo.requests.seerr",
+        "version": "0.2.4",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "request_router.v1",
+            "id": "seerr",
+            "display_name": "Seerr",
+            "description": "Fulfill content requests through a Seerr (Overseerr/Jellyseerr) instance.",
+            "config_schema": [
+              {
+                "key": "connection",
+                "title": "Seerr",
+                "json_schema": "{\"type\":\"object\",\"properties\":{\"supports_4k\":{\"type\":\"boolean\"},\"requester_mode\":{\"type\":\"string\"},\"auto_approve\":{\"type\":\"boolean\"},\"require_mapped_user\":{\"type\":\"boolean\"},\"radarr_server_id\":{\"type\":\"string\"},\"radarr_4k_server_id\":{\"type\":\"string\"},\"sonarr_server_id\":{\"type\":\"string\"},\"sonarr_4k_server_id\":{\"type\":\"string\"}}}",
+                "admin_form": {
+                  "fields": [
+                    {
+                      "key": "supports_4k",
+                      "label": "This Seerr handles 4K requests",
+                      "description": "Enable only if the Seerr instance has a 4K Sonarr/Radarr configured. When off, 2160p requests are not sent to this connection.",
+                      "control": 5,
+                      "default_value": false
+                    },
+                    {
+                      "key": "requester_mode",
+                      "label": "Attribute requests to",
+                      "description": "Admin user: all requests come from the API-key owner (auto-approved). Map to Silo users: attribute each request to the Seerr user matching the requester's email (created if missing).",
+                      "control": 6,
+                      "default_value": "admin",
+                      "options": [
+                        {
+                          "value": "admin",
+                          "label": "Admin user (API key owner)"
+                        },
+                        {
+                          "value": "mapped",
+                          "label": "Map to Silo users"
+                        }
+                      ]
+                    },
+                    {
+                      "key": "auto_approve",
+                      "label": "Auto-approve requests",
+                      "description": "Mapped users' requests are auto-approved. Off: they land in Seerr's per-user approval queue.",
+                      "control": 5,
+                      "default_value": true,
+                      "show_when": [
+                        {
+                          "field": "requester_mode",
+                          "equals": [
+                            "mapped"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "require_mapped_user",
+                      "label": "Fail the request if the user can't be mapped",
+                      "description": "On: a request whose Silo user can't be matched/created on Seerr fails instead of being submitted under the admin.",
+                      "control": 5,
+                      "default_value": false,
+                      "show_when": [
+                        {
+                          "field": "requester_mode",
+                          "equals": [
+                            "mapped"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "radarr_server_id",
+                      "label": "Radarr server (movies)",
+                      "description": "The Seerr Radarr server that HD movie requests go to. Ignored for series. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                      "control": 6,
+                      "default_value": "default",
+                      "options": [
+                        {
+                          "value": "default",
+                          "label": "Seerr default"
+                        }
+                      ],
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "radarr_4k_server_id",
+                      "label": "Radarr 4K server (movies)",
+                      "description": "The Seerr 4K Radarr server that 4K movie requests go to. Ignored for series. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                      "control": 6,
+                      "default_value": "default",
+                      "options": [
+                        {
+                          "value": "default",
+                          "label": "Seerr default"
+                        }
+                      ],
+                      "dynamic_options": true,
+                      "show_when": [
+                        {
+                          "field": "supports_4k",
+                          "equals": [
+                            "true"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "key": "sonarr_server_id",
+                      "label": "Sonarr server (series)",
+                      "description": "The Seerr Sonarr server that HD series requests go to. Ignored for movies. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                      "control": 6,
+                      "default_value": "default",
+                      "options": [
+                        {
+                          "value": "default",
+                          "label": "Seerr default"
+                        }
+                      ],
+                      "dynamic_options": true
+                    },
+                    {
+                      "key": "sonarr_4k_server_id",
+                      "label": "Sonarr 4K server (series)",
+                      "description": "The Seerr 4K Sonarr server that 4K series requests go to. Ignored for movies. Seerr default uses whichever server Seerr marks as default. A chosen server gets its own quality profile, root folder and tags from Seerr. Silo request routes can override this per rule.",
+                      "control": 6,
+                      "default_value": "default",
+                      "options": [
+                        {
+                          "value": "default",
+                          "label": "Seerr default"
+                        }
+                      ],
+                      "dynamic_options": true,
+                      "show_when": [
+                        {
+                          "field": "supports_4k",
+                          "equals": [
+                            "true"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "submit_label": "Save connection",
+                  "sections": [
+                    {
+                      "key": "connection",
+                      "title": "Seerr",
+                      "field_keys": [
+                        "supports_4k",
+                        "requester_mode",
+                        "auto_approve",
+                        "require_mapped_user"
+                      ]
+                    },
+                    {
+                      "key": "servers",
+                      "title": "Radarr and Sonarr servers",
+                      "description": "Pick which of Seerr's Radarr and Sonarr servers each request goes to. Radarr fields apply to movies and Sonarr fields to series; leave a field on Seerr default to keep Seerr's own choice. In a Silo routing rule, set only the fields for that rule's media type.",
+                      "collapsible": true,
+                      "collapsed_default": true,
+                      "field_keys": [
+                        "radarr_server_id",
+                        "radarr_4k_server_id",
+                        "sonarr_server_id",
+                        "sonarr_4k_server_id"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "request_router": {
+              "reports_download_progress": true
+            }
+          }
+        ],
+        "presentation": {
+          "display_name": "Seerr Requests",
+          "summary": "Submit Silo movie and series requests through a Seerr-compatible server.",
+          "description_markdown": "Connects Silo to Seerr, including Jellyseerr and Overseerr-compatible deployments. Seerr continues to manage its own Sonarr and Radarr services while the plugin maps Silo request identities, HD and 4K intent, and request status.",
+          "setup_markdown": "Install the plugin and add a Seerr connection in Silo with its base URL and an API key owned by a Seerr administrator or auto-approve user. Choose whether the connection handles 4K and whether requests should be attributed to the API-key owner or mapped to Silo users by email. Optionally, pick which of Seerr's Radarr and Sonarr servers HD and 4K requests go to; Silo request routes can override that choice per rule.",
+          "homepage_url": "https://github.com/seerr-team/seerr",
+          "source_url": "https://github.com/Joloxx9/klos-plugin-requests-seerr",
+          "support_url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/issues",
+          "changelog_url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases",
+          "publisher_name": "Silo Community",
+          "publisher_url": "https://github.com/Silo-Community",
+          "license_spdx": "AGPL-3.0-only"
+        }
+      },
+      "repo_url": "https://github.com/Joloxx9/klos-plugin-requests-seerr",
+      "checksums_url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/checksums.txt",
+      "bundle_url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/plugin.sigstore.json",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/plugin-darwin-arm64",
+          "checksum": "46578a574baa425e9c24cf42c302502563c006c71cbe750c3963c43df9b2a87f"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/plugin-freebsd-amd64",
+          "checksum": "b2c7c762fb3571741fe725d0a3d41aec90fa6d8b15585af1d0b12f390277657f"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/plugin-freebsd-arm64",
+          "checksum": "f823428ccd2c4984278b9022ec782ba19d3728a836a26c228a71e803532e69b7"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/plugin-linux-amd64",
+          "checksum": "7ade0ec1c096bf1498cf978e50b1ed64d23ad258d767f9505bc68c145af1b1b7"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Joloxx9/klos-plugin-requests-seerr/releases/download/v0.2.4/plugin-linux-arm64",
+          "checksum": "260c4b48c6ba2689373c6f76b80d6273ae6736198db2009da41f974012142b6d"
+        }
+      },
+      "approval": {
+        "approved_at": "2026-07-09",
+        "review_url": "https://github.com/Silo-Community/silo-plugins/issues/1"
+      }
     }
   ]
 }
